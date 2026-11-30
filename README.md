@@ -58,7 +58,7 @@ gh auth login
 | **`tdd`** | **測試驅動開發核心流程**（紅燈 $\to$ 綠燈 $\to$ 重構） | `/tdd`、功能與修復開發 | `pytest` |
 | **`implement`** | **鎖定單一工單執行實作**（自動帶動 TDD 循環） | `/implement <Ticket>` | 專案測試套件 |
 | **`code-review`** | **代碼變更雙軸度審查**（標準面 + 規格面） | `/code-review`、提交前檢核 | Git Diff, Linter |
-| **`grill-with-docs`** | **蘇格拉底式提問與需求對齊**（優先路由架構模式卡與避坑清單，挑戰需求邊界） | `/grill-with-docs` | 知識庫架構路由 |
+| **`grill-with-docs`** | **先查再問與抗 IKIWISI 動態訪談**（路由架構模式卡、每輪 1–2 題微範例對齊與變體發散） | 模糊需求／陌生領域自動觸發、`/grill-with-docs` | 知識庫架構路由、`web-research` |
 | **`to-spec`** | **產出 SPEC.md（含架構模式與 ADR 取捨）並同步冷啟動專案 `AGENTS.md`** | `/to-spec` | Markdown |
 | **`to-tickets`** | **將 SPEC 拆解為 Given/When/Then 微型工單** | `/to-tickets` | Markdown |
 | **`handoff`** | **知識升遷、50/60 行雙上限校驗與 `CONTEXT.md` 交接** | `/handoff`、20+ 輪防衰退 | Git Log, `CONTEXT.md` |

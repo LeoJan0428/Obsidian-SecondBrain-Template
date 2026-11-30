@@ -33,7 +33,7 @@ flowchart TD
 ```
 
 ### 階段職責與關鍵守門：
-1. **`/grill-with-docs`**：優先路由 `02-Areas/Software-Architecture/README.md` 架構模式卡（獨立單倉可讀 `~/.gemini/config/playbooks/`），並結合 `02-Areas/` 既有筆記進行挑戰式提問，釐清架構邊界與隱含假設。
+1. **`/grill-with-docs`**：優先路由 `02-Areas/Software-Architecture/README.md` 架構模式卡（獨立單倉可讀 `~/.gemini/config/playbooks/`），先讀專案 `CONTEXT.md` 並外檢業界主流後，以每輪 1–2 題抗 IKIWISI 動態訪談釐清邊界與隱含假設。
 2. **`/to-spec`**：產出 `./SPEC.md`，並同步從 `05-Templates/Project_AGENTS_Template.md` 冷啟動專案根目錄 `./AGENTS.md` 初版。
 3. **`/to-tickets`**：將 `SPEC.md` 拆解為獨立、具 Given/When/Then 驗收條件的 `TICKETS.md`。
 4. **`/tdd`**：嚴格紅燈先行，依 Ticket 驗收條件撰寫會失敗的契約／單元測試。
@@ -56,7 +56,7 @@ flowchart TD
 
 ## 💬 4. 使用者提問模板響應準則
 
-* **模板 A（新專案 / 新 Idea）**：先查 `02-Areas/Software-Architecture/README.md` 與 `02-Areas/` 既有知識 $\to$ 執行 `/grill-with-docs` 提出 3–5 個架構邊界與 Trade-off 問題 $\to$ 確認後於 `repos/<專案>/` 單倉建立程式碼與治理四件套（無須建立 `.code-workspace`）。
+* **模板 A（新專案 / 新 Idea）**：先查 `02-Areas/Software-Architecture/README.md`、`02-Areas/` 既有知識與業界主流 $\to$ 自動啟動 `/grill-with-docs` 每輪 1–2 題對齊關鍵岔路並附變體提案 $\to$ 確認後於 `repos/<專案>/` 單倉建立程式碼與治理四件套（無須建立 `.code-workspace`）。
 * **模板 B（既有專案推進 / 除錯）**：判定 L1/L2 $\to$ 執行 30 秒 Fast Onboarding（讀 `AGENTS.md` + `CONTEXT.md`）$\to$ 確認目標 Ticket $\to$ TDD 優先。
 * **模板 C（重大架構決策 ADR）**：先啟動 `web-research` 查證 $\to$ 依 `05-Templates/Decision_Template.md` 產出 ADR $\to$ 術語參照 `00-AgentOS/GLOSSARY.md`。
 * **收尾指令（`/handoff`）**：依 `00-AgentOS/skills/handoff/SKILL.md` 完成升遷、50/60 行校驗與跨機同步檢查。
