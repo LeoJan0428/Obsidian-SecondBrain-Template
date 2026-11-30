@@ -14,6 +14,7 @@ from scripts.audit_vault import (
     check_hooks_lf_endings,
     check_links,
     check_orphan_resources,
+    check_playbooks_ssot_sync,
     check_project_line_limits,
     check_skills_ssot_sync,
     check_template_placeholders,
@@ -52,6 +53,10 @@ def test_evergreen_notes_frontmatter_schema() -> None:
     assert check_evergreen_frontmatter(VAULT_ROOT) == []
 
 
+def test_playbooks_ssot_and_schema() -> None:
+    assert check_playbooks_ssot_sync(VAULT_ROOT) == []
+
+
 def test_git_hooks_use_pure_lf() -> None:
     assert check_hooks_lf_endings(VAULT_ROOT) == []
 
@@ -67,6 +72,13 @@ def test_negative_project_line_limits_catches_overflow(tmp_path: Path) -> None:
     (proj / "CONTEXT.md").write_text("\n".join(["line"] * 61), encoding="utf-8")
     errors = check_project_line_limits(tmp_path)
     assert len(errors) == 4
+
+
+def test_negative_root_agents_char_limit_catches_bloated_lines(tmp_path: Path) -> None:
+    (tmp_path / "AGENTS.md").write_text("\n".join(["x" * 500] * 10), encoding="utf-8")
+    errors = check_project_line_limits(tmp_path)
+    assert len(errors) == 1
+    assert "4500" in errors[0]
 
 
 def test_negative_canvas_links_catches_missing_file(tmp_path: Path) -> None:
@@ -148,12 +160,40 @@ def test_negative_dashboard_contract_catches_field_mismatch(tmp_path: Path) -> N
     assert "source_url" in errors[0]
 
 
-def test_negative_evergreen_frontmatter_catches_missing_keys(tmp_path: Path) -> None:
+def test_negative_evergreen_frontmatter_catches_missing_and_empty_keys(tmp_path: Path) -> None:
     area = tmp_path / "02-Areas" / "AI"
     area.mkdir(parents=True)
     (area / "bad_note.md").write_text("---\ntitle: Incomplete\n---\n", encoding="utf-8")
+    (area / "empty_val.md").write_text(
+        '---\ntitle: ""\ntype: concept\ndomain: AI\ntags: [ai]\nlast_updated: \n---\n',
+        encoding="utf-8",
+    )
     errors = check_evergreen_frontmatter(tmp_path)
-    assert len(errors) == 1
+    assert len(errors) == 2
+    assert any("empty_val.md" in err and "last_updated" in err and "title" in err for err in errors)
+
+
+def test_negative_playbooks_ssot_catches_unindexed_overflow_and_wrong_type(tmp_path: Path) -> None:
+    pb_dir = tmp_path / "02-Areas" / "Software-Architecture"
+    pb_dir.mkdir(parents=True)
+    (pb_dir / "README.md").write_text(
+        "# Playbooks\n- [Good](./01_good.md)\n",
+        encoding="utf-8",
+    )
+    (pb_dir / "01_good.md").write_text(
+        '---\ntitle: "Good"\ntype: playbook\ndomain: arch\ntags: [arch]\nlast_updated: "2026-11-30"\n---\n',
+        encoding="utf-8",
+    )
+    body_lines = "\n".join(["line"] * 101)
+    (pb_dir / "02_bad.md").write_text(
+        f'---\ntitle: "Bad"\ntype: concept\ndomain: ""\ntags: [arch]\nlast_updated: "2026-11-30"\n---\n{body_lines}\n',
+        encoding="utf-8",
+    )
+    errors = check_playbooks_ssot_sync(tmp_path)
+    assert any("not indexed" in err and "02_bad.md" in err for err in errors)
+    assert any("limit <= 100" in err and "02_bad.md" in err for err in errors)
+    assert any("missing or empty keys" in err and "domain" in err for err in errors)
+    assert any("type: playbook" in err and "02_bad.md" in err for err in errors)
 
 
 def test_negative_hooks_lf_catches_crlf(tmp_path: Path) -> None:

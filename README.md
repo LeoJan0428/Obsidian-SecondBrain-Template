@@ -11,9 +11,9 @@
 ├── Obsidian-SecondBrain-Template/         # 跨專案長青知識庫 + 全域 AgentOS (Skills / Hooks / AGENTS.md)
 │   ├── AGENTS.md                    # 全域憲法 (v3.0)，同步連結至 ~/.gemini/config/AGENTS.md
 │   ├── 00-AgentOS/                  # Skills / Hooks / Workflows / PROFILE / GLOSSARY
-│   ├── 02-Areas/                    # 跨專案長青知識資產
-│   │   └── Software-Architecture/   # 跨專案系統架構模式庫與避坑清單
-│   └── setup_skills_junctions.bat   # Windows 一鍵全域掛載腳本
+│   ├── 02-Areas/                    # 跨專案長青知識資產（含 Software-Architecture/ 模式庫）
+│   ├── 05-Templates/                # 治理與筆記範本（含 Architecture_Playbook_Template.md）
+│   └── setup_skills_junctions.bat   # Windows 一鍵全域掛載腳本（skills / playbooks / templates / AGENTS.md）
 └── repos/                           # 各專案獨立自包含 Git 倉儲
     └── <專案>/                      # 直接同置程式碼、AGENTS.md、CONTEXT.md、SPEC.md、TICKETS.md 與 ci.yml
 ```

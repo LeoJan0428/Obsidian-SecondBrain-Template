@@ -10,7 +10,7 @@ description: 結合知識庫與文檔對使用者進行蘇格拉底式提問，�
 
 ## 執行步驟
 1. **檢索知識庫與架構路由（優先）**：
-   - 先讀取 `02-Areas/Software-Architecture/README.md` 路由表，依專案題型載入匹配的架構模式卡（若未命中再補讀 `02-Areas/` 相關領域筆記或既有專案規格）。
+   - 先讀取 `02-Areas/Software-Architecture/README.md` 路由表（若位於獨立單倉 `repos/<專案>/`，改讀全域掛載路徑 `~/.gemini/config/playbooks/README.md`），依專案題型載入匹配的架構模式卡（若未命中再補讀 `02-Areas/` 相關領域筆記或既有專案規格）。
 2. **提出問題 (Socratic Interview)**：
    - 若命中架構模式卡，先點出該架構的 **1–2 個最高風險反模式** 與「Explore → Expand」邊界，再優先詢問該卡的「開案必問 3–5 題」（並依實際規模裁切）。
    - 一次只專注在一組核心問題，不要一次問太濃縮。

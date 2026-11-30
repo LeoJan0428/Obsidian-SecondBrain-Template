@@ -66,7 +66,7 @@ flowchart TD
 
 ## ⚡ 工作流三級分流機制 (避免過度工程)
 
-* **L1【微型維護】**（`< 30 行` 變更、Typo、文檔微調）：讀專案 `AGENTS.md` $\to$ 實作 $\to$ 本地驗證 $\to$ `commit`。免 SPEC/TICKETS、免 `[GATE]` 標頭。
+* **L1【微型維護】**（`< 30 行` 變更、Typo、文檔微調）：讀專案 `AGENTS.md` $\to$ 實作 $\to$ 本地驗證 $\to$ `commit`。免 SPEC/TICKETS、免儀式標頭。
 * **L2【常規功能 / 除錯】**（單一模組功能、Bug 修復、單一 Ticket）：讀 `AGENTS.md` + `TICKETS.md` $\to$ `tdd` $\to$ `implement` $\to$ `commit` $\to$ `/handoff`。
 * **L3【新專案 / 跨模組重構】**：觸發顆粒度熔斷，確認拆解後走滿 [AGENT_GUIDE.md](../00-AgentOS/AGENT_GUIDE.md) 標準 **8 階工作流**（`/grill-with-docs` $\to$ `/to-spec` $\to$ `/to-tickets` $\to$ `/tdd` $\to$ `/implement` $\to$ `/code-review` $\to$ `commit` + PR/CI $\to$ `/handoff`）。
 

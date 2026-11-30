@@ -61,6 +61,18 @@ if exist "%USERPROFILE%\.gemini\config\skills" (
     mklink /J "%USERPROFILE%\.gemini\config\skills" "%CD%\00-AgentOS\skills"
     echo [%USERPROFILE%\.gemini\config\skills] Junction created successfully.
 )
+if exist "%USERPROFILE%\.gemini\config\playbooks" (
+    echo [%USERPROFILE%\.gemini\config\playbooks] Junction already exists.
+) else (
+    mklink /J "%USERPROFILE%\.gemini\config\playbooks" "%CD%\02-Areas\Software-Architecture"
+    echo [%USERPROFILE%\.gemini\config\playbooks] Junction created successfully.
+)
+if exist "%USERPROFILE%\.gemini\config\templates" (
+    echo [%USERPROFILE%\.gemini\config\templates] Junction already exists.
+) else (
+    mklink /J "%USERPROFILE%\.gemini\config\templates" "%CD%\05-Templates"
+    echo [%USERPROFILE%\.gemini\config\templates] Junction created successfully.
+)
 if exist "%USERPROFILE%\.gemini\config\AGENTS.md" del /f /q "%USERPROFILE%\.gemini\config\AGENTS.md"
 mklink /H "%USERPROFILE%\.gemini\config\AGENTS.md" "%CD%\AGENTS.md" >nul 2>&1 || copy /Y "%CD%\AGENTS.md" "%USERPROFILE%\.gemini\config\AGENTS.md" >nul
 echo [%USERPROFILE%\.gemini\config\AGENTS.md] Synced with Vault AGENTS.md.

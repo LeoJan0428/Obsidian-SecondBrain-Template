@@ -15,6 +15,8 @@
 | React / React Native (Expo) 互動前端 | [03. 前端 / 手機 App 應用](./03_mobile_web_client_app.md) | 伺服器快取與本地 UI 狀態分離、Feature Colocation |
 | 量化回測、模型訓練、數據處理管線 | [04. 資料分析 / ML 實驗管線](./04_data_ml_pipeline.md) | 防資料洩漏、時間序切分、原始資料不可變與可重現 |
 
+> **多卡組合規則**：當專案同時命中兩張模式卡（例如 `01` LLM NPC + `02` Python API），以**外層容器卡（`02`）定義分層骨架**，將**內層領域卡（`01`）映射到對應分層**（`Intent Parser` / `Narrative Renderer` 落 `adapters/`，`Deterministic Core` 落 `domain/`），嚴禁疊出雙重包裝層。
+
 ---
 
 ## 🔄 與 AgentOS 工作流的複利閉環

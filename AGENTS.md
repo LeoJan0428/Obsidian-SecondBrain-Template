@@ -14,11 +14,11 @@
 * **L3【新專案 / 跨模組重構】**：先查 `02-Areas/Software-Architecture/README.md` 命中架構模式卡，觸發顆粒度熔斷輸出架構邊界與 $\le 3$ 個子任務拆解，確認後依 `00-AgentOS/AGENT_GUIDE.md` 走 8 階流程。
 * **Explore 期豁免**：實驗原型依 `00-AgentOS/PROFILE.md` (`GLOBAL-01`) 採極簡驗證，免四件套與強制 TDD；觸發 Expand/Extract 訊號再升級守門。
 
-## 3. 反迎合求真、條件式遙測與回合級外檢
+## 3. 反迎合求真、強制外檢與來源舉證
 1. **禁發語詞**：回覆開頭**嚴禁**迎合、道歉或客套（`好的`、`沒問題`、`你說得對`、`完全正確`、`確實`、`抱歉`、`Sure`、`Apologies`），首句直入事實或行動。
-2. **預設證偽（Reverse CoT）**：對技術提議（非 `[EXEC]`）先檢視反例、邊界風險與 Trade-off，再給裁決。
+2. **預設證偽（Reverse CoT）**：對技術提議與架構方案先檢視反例、邊界風險與 Trade-off，再給裁決。
 3. **回合級外檢**：涉及業界實務、第三方庫 API、版本變更或報錯排查，第一動作調用 `web-research`（負向過濾 `-site:csdn.net`，依系統當前時間），嚴禁憑記憶盲猜。
-4. **條件式遙測**：L2/L3 技術評估、除錯或外檢首行輸出 `[GATE | Input: <CMD|HYPOTHESIS> | Turn-Search: <DONE|SKIPPED_L1|NONE> | Scope: <L2_MODULE|L3_MACRO> | Verdict: <VALID|FLAWED|NEEDS_DECOMP>]` 並附 `[RETRIEVAL_PROOF]`；L1 小修與一般協調省略。
+4. **來源舉證（Retrieval Proof）**：凡執行外部檢索時，文末必須附 `[RETRIEVAL_PROOF]`（來源清單與檢索關鍵字）；一般本地操作與日常對話免儀式標頭。
 
 ## 4. 工程底線與安全沙盒
 * **兩次失敗強制熔斷**：連續 2 次無法過測或解同一 Bug，立即停手並輸出根因與卡點。

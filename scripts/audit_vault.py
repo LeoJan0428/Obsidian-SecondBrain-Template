@@ -55,8 +55,13 @@ def _parse_frontmatter_keys(text: str) -> dict[str, str] | None:
     return fields
 
 
+ROOT_AGENTS_MAX_CHARS = 4500
+PLAYBOOK_MAX_LINES = 100
+EVERGREEN_REQUIRED_KEYS = ("title", "type", "domain", "tags", "last_updated")
+
+
 def check_project_line_limits(root: Path = DEFAULT_ROOT) -> list[str]:
-    """Verify root AGENTS.md, 00-AgentOS/PROFILE.md (<=50), and active project limits."""
+    """Verify root AGENTS.md (<=50L & <=4500 chars), PROFILE.md (<=50L), and active project limits."""
     errors: list[str] = []
     global_limits = (
         (root / "AGENTS.md", 50),
@@ -64,10 +69,15 @@ def check_project_line_limits(root: Path = DEFAULT_ROOT) -> list[str]:
     )
     for target, max_lines in global_limits:
         if target.exists():
-            line_count = len(target.read_text(encoding="utf-8").splitlines())
+            text = target.read_text(encoding="utf-8")
+            line_count = len(text.splitlines())
             if line_count > max_lines:
                 errors.append(
                     f"{target.relative_to(root).as_posix()} has {line_count} lines (limit <= {max_lines})"
+                )
+            if target.name == "AGENTS.md" and len(text) > ROOT_AGENTS_MAX_CHARS:
+                errors.append(
+                    f"{target.relative_to(root).as_posix()} has {len(text)} chars (limit <= {ROOT_AGENTS_MAX_CHARS})"
                 )
 
     active_dir = root / "01-Projects" / "_active"
@@ -303,13 +313,12 @@ def check_dashboard_webclipper_contract(root: Path = DEFAULT_ROOT) -> list[str]:
 
 
 def check_evergreen_frontmatter(root: Path = DEFAULT_ROOT) -> list[str]:
-    """Verify top-level evergreen notes (02-Areas/<Domain>/*.md) have standard YAML frontmatter.
+    """Verify top-level evergreen notes (02-Areas/<Domain>/*.md) have non-empty standard YAML frontmatter.
 
     Nested coursework and competition subfolders (e.g. 02-Areas/Coursework/.../*.md) are exempted.
     """
     errors: list[str] = []
     areas_dir = root / "02-Areas"
-    required_keys = {"title", "type", "domain", "tags", "last_updated"}
 
     if not areas_dir.exists():
         return errors
@@ -322,9 +331,54 @@ def check_evergreen_frontmatter(root: Path = DEFAULT_ROOT) -> list[str]:
         if not fields:
             errors.append(f"Missing YAML frontmatter in {rel_str}")
             continue
-        missing = sorted(required_keys - set(fields.keys()))
-        if missing:
-            errors.append(f"Frontmatter missing keys {missing} in {rel_str}")
+        missing_or_empty = sorted(k for k in EVERGREEN_REQUIRED_KEYS if not fields.get(k))
+        if missing_or_empty:
+            errors.append(f"Frontmatter missing or empty keys {missing_or_empty} in {rel_str}")
+    return errors
+
+
+def check_playbooks_ssot_sync(root: Path = DEFAULT_ROOT) -> list[str]:
+    """Verify Software-Architecture playbooks are indexed in README, <=100 lines, and type: playbook."""
+    errors: list[str] = []
+    playbooks_dir = root / "02-Areas" / "Software-Architecture"
+    if not playbooks_dir.exists():
+        return errors
+
+    readme_path = playbooks_dir / "README.md"
+    if not readme_path.exists():
+        return ["Missing 02-Areas/Software-Architecture/README.md"]
+
+    readme_text = readme_path.read_text(encoding="utf-8")
+    for md_path in sorted(playbooks_dir.glob("*.md")):
+        if md_path.name.upper() == "README.MD":
+            continue
+        rel_str = md_path.relative_to(root).as_posix()
+        text = md_path.read_text(encoding="utf-8")
+
+        if md_path.name not in readme_text:
+            errors.append(
+                f"Playbook not indexed in 02-Areas/Software-Architecture/README.md: {rel_str}"
+            )
+
+        line_count = len(text.splitlines())
+        if line_count > PLAYBOOK_MAX_LINES:
+            errors.append(
+                f"{rel_str} has {line_count} lines (limit <= {PLAYBOOK_MAX_LINES})"
+            )
+
+        fields = _parse_frontmatter_keys(text)
+        if not fields:
+            errors.append(f"Missing YAML frontmatter in playbook {rel_str}")
+            continue
+        missing_or_empty = sorted(k for k in EVERGREEN_REQUIRED_KEYS if not fields.get(k))
+        if missing_or_empty:
+            errors.append(
+                f"Playbook frontmatter missing or empty keys {missing_or_empty} in {rel_str}"
+            )
+        if fields.get("type") != "playbook":
+            errors.append(
+                f"Playbook {rel_str} must declare 'type: playbook' (found {fields.get('type')!r})"
+            )
     return errors
 
 
@@ -350,6 +404,7 @@ CHECKS = (
     check_orphan_resources,
     check_dashboard_webclipper_contract,
     check_evergreen_frontmatter,
+    check_playbooks_ssot_sync,
     check_hooks_lf_endings,
 )
 

@@ -3,7 +3,7 @@ title: "資料分析 / ML 實驗管線架構模式卡"
 type: playbook
 domain: "[[02-Areas/Software-Architecture/README]]"
 tags: [architecture, playbook, data, ml, pipeline]
-last_updated: "2026-11-24"
+last_updated: "2026-11-30"
 ---
 
 # 📊 04. 資料分析 / ML 實驗管線
@@ -32,6 +32,9 @@ Bronze (data/raw: 唯讀原始快照，嚴禁覆寫)
 ## 4. Explore → Expand 演進門檻 (對齊 `GLOBAL-01`)
 * **Explore 最小骨架**：唯讀 `data/raw` + 可重複執行的 CLI 切分/評估腳本 + 固定 Random Seed。
 * **切換 Expand 紅燈**：進入長期調參、競賽繳交或上線排程時，再補入 Schema 斷言（防缺值／分佈飄移）、實驗參數追蹤與特徵一致性單元測試。
+* **機械化 CI 守門（Mechanical Enforcement）**：
+  * **時間序切分斷言**：在切分測試強制驗證 `max(train.date) < min(val.date)`（及 `max(val.date) < min(test.date)`），杜絕 Lookahead Bias。
+  * **防洩漏與重現性測試**：以 `tests/fixtures/` 迷你樣本驗證 Scaler/Encoder 僅於 Train Split 呼叫 `fit`，且固定 Seed 兩次執行輸出完全一致。
 
 ## 5. 開案必問 3–5 題 (Socratic Checklist for `grill-with-docs`)
 1. **切分與防洩漏策略**：資料是否具時間序列或群組相依性？Train / Validation / Test 的切分邊界如何杜絕 Lookahead Bias？

@@ -14,7 +14,7 @@
 | **`.aider.conf.yml`** | Aider 設定檔 | 指定預設讀取 `AGENTS.md`。 |
 | **`.windsurfrules`** | Windsurf 指針 | 引導 Windsurf AI 遵循根目錄 `AGENTS.md`。 |
 | **`.github/copilot-instructions.md`** | GitHub Copilot 指針 | 引導 Copilot 依單倉 `./AGENTS.md` + `./CONTEXT.md`（及舊版 `_active/` 相容路徑）進行 Fast Onboarding。 |
-| **`setup_skills_junctions.bat`** | Windows 一鍵全域掛載腳本 | 設定本地與全域 `core.hooksPath`、UTF-8 路徑與 LF 換行，並建立 `.agents`、`.claude`、`.cursor` 與 `~/.gemini/config/` 的 NTFS Junction / HardLink。 |
+| **`setup_skills_junctions.bat`** | Windows 一鍵全域掛載腳本 | 設定本地與全域 `core.hooksPath`、UTF-8 路徑與 LF 換行，並建立 `.agents`、`.claude`、`.cursor` 與 `~/.gemini/config/`（`skills`、`playbooks`、`templates`、`AGENTS.md`）的 NTFS Junction / HardLink。 |
 | **`DASHBOARD.md` / `PROJECTS_WAR_ROOM.canvas`** | 決策儀表板與空間白板 | 彙整 `_inbox/` 待消化隊列、舊版 `_active/` 專案狀態與 `01-Projects/PROJECTS_REGISTRY.md` 入口。 |
 | **`README.md`** | 人機導覽與技能總表 SSOT | 定義跨裝置建置入口與 **14 大現役全域技能清冊**。 |
 
