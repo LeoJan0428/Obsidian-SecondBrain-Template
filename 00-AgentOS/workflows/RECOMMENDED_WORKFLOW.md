@@ -19,10 +19,10 @@
 ## 階段說明與呼叫技能
 
 ### 1. 需求釐清 (`/grill-with-docs`)
-* 檢索 `02-Areas/` 既有筆記，以蘇格拉底式問答釐清邊界條件、非功能需求與架構陷阱。
+* 優先路由 `02-Areas/Software-Architecture/README.md` 架構模式卡（獨立單倉可讀 `~/.gemini/config/playbooks/`）並檢索 `02-Areas/` 既有筆記，以蘇格拉底式問答釐清邊界條件、非功能需求與架構陷阱。
 
 ### 2. 架構與規格 (`/to-spec`)
-* 收斂產出 `SPEC.md`（架構、Schema、狀態機與公式），並同步冷啟動專案 `./AGENTS.md`（$\le 50$ 行）與 `./CONTEXT.md`（$\le 60$ 行）。
+* 依匹配的架構模式卡收斂產出 `SPEC.md`（架構邊界、ADR 取捨、Schema、狀態機與公式），並同步冷啟動專案 `./AGENTS.md`（$\le 50$ 行）與 `./CONTEXT.md`（$\le 60$ 行）。
 
 ### 3. 任務拆解 (`/to-tickets`)
 * 將 `SPEC.md` 拆解為按依賴排列、具 `Given / When / Then` 驗收條件的微型任務卡片 `TICKETS.md`。

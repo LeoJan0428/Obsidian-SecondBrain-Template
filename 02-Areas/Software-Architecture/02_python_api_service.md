@@ -3,7 +3,7 @@ title: "Python 後端 API 服務架構模式卡"
 type: playbook
 domain: "[[02-Areas/Software-Architecture/README]]"
 tags: [architecture, playbook, python, fastapi, backend]
-last_updated: "2026-11-24"
+last_updated: "2026-11-30"
 ---
 
 # ⚙️ 02. Python 後端 API 服務
@@ -32,6 +32,9 @@ adapters/ (DB Repositories + 外部 LLM / HTTP Clients) --實作抽象--> domain
 ## 4. Explore → Expand 演進門檻 (對齊 `GLOBAL-01`)
 * **Explore 最小骨架**：維持 `routers` + `service` + `schemas` 三個清晰模組即可，先不強制引入抽象 Repository 與 UnitOfWork。
 * **切換 Expand 紅燈**：出現多資料源切換、跨表交易原子性需求、或外部 I/O 阻礙自動化測試時，再抽出 Repository Protocol 與 UoW。
+* **機械化 CI 守門（Mechanical Enforcement）**：
+  * **單向依賴測試（`pytest-archon`）**：以 `archrule` 鎖定 `domain` 嚴禁匯入 `fastapi`、`sqlalchemy`、`httpx` 或外部 SDK。
+  * **契約與靜態檢核**：CI 必跑 `ruff check` + `mypy`/`pyright` 與無真實外部 I/O 之 FastAPI `TestClient` 契約測試。
 
 ## 5. 開案必問 3–5 題 (Socratic Checklist for `grill-with-docs`)
 1. **I/O 與超時邊界**：哪些外部呼叫（DB、LLM、第三方 API）會阻塞請求？需要 `async`、逾時上限或重試策略嗎？

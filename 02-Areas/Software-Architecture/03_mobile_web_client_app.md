@@ -3,7 +3,7 @@ title: "前端 / 手機 App 應用架構模式卡"
 type: playbook
 domain: "[[02-Areas/Software-Architecture/README]]"
 tags: [architecture, playbook, frontend, react, react-native]
-last_updated: "2026-11-24"
+last_updated: "2026-11-30"
 ---
 
 # 📱 03. 前端 / 手機 App 應用
@@ -33,6 +33,9 @@ src/
 ## 4. Explore → Expand 演進門檻 (對齊 `GLOBAL-01`)
 * **Explore 最小骨架**：按 Feature 建資料夾 + Typed `fetch` 封裝 + 局部 `useState`，先驗證核心互動流程。
 * **切換 Expand 紅燈**：出現多頁面共享同一筆遠端資料、樂觀更新（Optimistic UI）、離線重試或效能掉幀時，再全面接入 TanStack Query 與嚴格 Barrel 檢查。
+* **機械化 CI 守門（Mechanical Enforcement）**：
+  * **Feature 邊界鎖定**：於 ESLint 啟用 `no-restricted-imports` 禁止跨 Feature 深層路徑匯入（強制走 `features/<domain>/index.ts`）。
+  * **嚴格型別檢核**：`tsconfig.json` 啟用 `"strict": true`，CI 必跑 `tsc --noEmit` 與 ESLint。
 
 ## 5. 開案必問 3–5 題 (Socratic Checklist for `grill-with-docs`)
 1. **狀態歸屬盤點**：哪些資料是向後端借來的 Server State，哪些才是純前端 Client State？

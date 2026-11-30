@@ -1,5 +1,5 @@
 # ==============================================================================
-# 🧠 Obsidian Knowledge Base - Root Git Ignore Specification
+# 🧠 SecondBrain Knowledge OS Template - Root Git Ignore Specification
 # ==============================================================================
 
 # 1. Obsidian Volatile UI State & Trash (Prevents cross-device sync conflicts)

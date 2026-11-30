@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **本手冊定位：AgentOS 工作流執行與提問模板 SOP**  
-> 全域核心鐵律（單倉自包含 + 全域 AgentOS、反迎合求真、條件式遙測、強制外檢、50/60 行上限）請以根目錄 [**AGENTS.md**](../AGENTS.md) 為唯一事實來源。
+> 全域核心鐵律（單倉自包含 + 全域 AgentOS、反迎合求真、強制外檢與來源舉證、50/60 行上限）請以根目錄 [**AGENTS.md**](../AGENTS.md) 為唯一事實來源。
 
 ---
 
@@ -10,9 +10,9 @@
 
 | 任務層級 | 判定特徵 | 強制流轉路徑 | 必要產出與限制 |
 | :--- | :--- | :--- | :--- |
-| **L1【微型維護】** | • `< 30 行` 代碼變更<br/>• 數值微調、Typo、文檔小修 | 讀專案 `AGENTS.md` $\to$ `implement` $\to$ 本地驗證 $\to$ `commit` | • 免 SPEC / TICKETS<br/>• 免 `[GATE]` / `[RETRIEVAL_PROOF]` |
-| **L2【常規功能 / 除錯】** | • 新增單一模組功能<br/>• 明確 Bug 修復<br/>• 單一 Ticket 推進 | 讀 `AGENTS.md` + `TICKETS.md` $\to$ `tdd` $\to$ `implement` $\to$ `commit` $\to$ `/handoff` | • 輸出 `[GATE]` 與 `[RETRIEVAL_PROOF]`<br/>• 同步 `CONTEXT.md` |
-| **L3【新專案 / 跨模組重構】** | • 全新專案啟動<br/>• 跨模組架構重組<br/>• 核心演算法 / 技術選型 | **觸發顆粒度熔斷** $\to$ 確認拆解後走滿標準 **8 階工作流** | • 產出/更新四件套<br/>• 雙軸度 `code-review` |
+| **L1【微型維護】** | • `< 30 行` 代碼變更<br/>• 數值微調、Typo、文檔小修 | 讀專案 `AGENTS.md` $\to$ `implement` $\to$ 本地驗證 $\to$ `commit` | • 免 SPEC / TICKETS<br/>• 免儀式標頭（有外檢時附 `[RETRIEVAL_PROOF]`） |
+| **L2【常規功能 / 除錯】** | • 新增單一模組功能<br/>• 明確 Bug 修復<br/>• 單一 Ticket 推進 | 讀 `AGENTS.md` + `TICKETS.md` $\to$ `tdd` $\to$ `implement` $\to$ `commit` $\to$ `/handoff` | • 有外檢時附 `[RETRIEVAL_PROOF]`<br/>• 同步 `CONTEXT.md` |
+| **L3【新專案 / 跨模組重構】** | • 全新專案啟動<br/>• 跨模組架構重組<br/>• 核心演算法 / 技術選型 | 先查 `02-Areas/Software-Architecture/README.md` $\to$ **觸發顆粒度熔斷** $\to$ 確認拆解後走滿標準 **8 階工作流** | • 產出/更新四件套<br/>• 雙軸度 `code-review` |
 
 > **Explore 期豁免（對齊 [PROFILE.md](./PROFILE.md) `GLOBAL-01`）**：實驗性原型在未觸發「改 A 壞 B、真金白銀／嚴格狀態機、長期維護或多人協作」訊號前，採極簡驗證即可，免預先補齊四件套或強制 TDD。
 
@@ -33,7 +33,7 @@ flowchart TD
 ```
 
 ### 階段職責與關鍵守門：
-1. **`/grill-with-docs`**：結合 `02-Areas/` 既有筆記進行挑戰式提問，釐清架構邊界與隱含假設。
+1. **`/grill-with-docs`**：優先路由 `02-Areas/Software-Architecture/README.md` 架構模式卡（獨立單倉可讀 `~/.gemini/config/playbooks/`），並結合 `02-Areas/` 既有筆記進行挑戰式提問，釐清架構邊界與隱含假設。
 2. **`/to-spec`**：產出 `./SPEC.md`，並同步從 `05-Templates/Project_AGENTS_Template.md` 冷啟動專案根目錄 `./AGENTS.md` 初版。
 3. **`/to-tickets`**：將 `SPEC.md` 拆解為獨立、具 Given/When/Then 驗收條件的 `TICKETS.md`。
 4. **`/tdd`**：嚴格紅燈先行，依 Ticket 驗收條件撰寫會失敗的契約／單元測試。
@@ -56,7 +56,7 @@ flowchart TD
 
 ## 💬 4. 使用者提問模板響應準則
 
-* **模板 A（新專案 / 新 Idea）**：先檢索 `02-Areas/` 既有知識 $\to$ 執行 `/grill-with-docs` 提出 3–5 個架構邊界與 Trade-off 問題 $\to$ 確認後於 `repos/<專案>/` 單倉建立程式碼與治理四件套（無須建立 `.code-workspace`）。
+* **模板 A（新專案 / 新 Idea）**：先查 `02-Areas/Software-Architecture/README.md` 與 `02-Areas/` 既有知識 $\to$ 執行 `/grill-with-docs` 提出 3–5 個架構邊界與 Trade-off 問題 $\to$ 確認後於 `repos/<專案>/` 單倉建立程式碼與治理四件套（無須建立 `.code-workspace`）。
 * **模板 B（既有專案推進 / 除錯）**：判定 L1/L2 $\to$ 執行 30 秒 Fast Onboarding（讀 `AGENTS.md` + `CONTEXT.md`）$\to$ 確認目標 Ticket $\to$ TDD 優先。
 * **模板 C（重大架構決策 ADR）**：先啟動 `web-research` 查證 $\to$ 依 `05-Templates/Decision_Template.md` 產出 ADR $\to$ 術語參照 `00-AgentOS/GLOSSARY.md`。
 * **收尾指令（`/handoff`）**：依 `00-AgentOS/skills/handoff/SKILL.md` 完成升遷、50/60 行校驗與跨機同步檢查。

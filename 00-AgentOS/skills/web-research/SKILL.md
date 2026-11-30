@@ -31,10 +31,11 @@ description: 外部事實查證、業界最新標準調研與第三方技術規�
    - 範例：`zero build vanilla js frontend architecture latest -site:csdn.net` 或 `python pytest-archon api signatures`。
 3. **執行檢索與交叉驗證 (Search & Cross-Validate)**：
    - 調用搜尋工具獲取最新結果，交叉比對至少 2 個 Tier 1 / Tier 2 來源。
-4. **客觀事實摘要與回答結構化 (Fact Synthesis & Citation)**：
-   - 提取最新事實，明確標註來源與時間點。
+4. **客觀事實摘要與來源舉證 (Fact Synthesis & `[RETRIEVAL_PROOF]`)**：
+   - 提取最新事實，文末統一附 `[RETRIEVAL_PROOF]` 區塊列明檢索關鍵字與權威來源清單（與根目錄 `AGENTS.md` §3.4 對齊，全庫採單一舉證格式）。
    - 格式範例：
-     > **【當前最新業界調研依據】**：  
-     > 依據 [官方文檔 / 權威來源] 最新實踐，...
+     > **`[RETRIEVAL_PROOF]`**
+     > - **Query**：`[實際檢索關鍵字]`
+     > - **Sources**：`[官方文檔 / 權威來源標題](https://...)`（時間點與重點摘要）
 5. **知識固化 (Knowledge Solidification)**：
    - 若檢索結果涉及當前專案的關鍵技術限制或 API 踩坑，同步升遷至專案的 `AGENTS.md` (Domain Invariant) 或 `SPEC.md`。

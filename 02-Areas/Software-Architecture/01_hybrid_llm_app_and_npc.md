@@ -3,7 +3,7 @@ title: "Hybrid LLM 互動應用 / Agent / 遊戲 NPC 架構模式卡"
 type: playbook
 domain: "[[02-Areas/Software-Architecture/README]]"
 tags: [architecture, playbook, llm, npc, agent]
-last_updated: "2026-11-24"
+last_updated: "2026-11-30"
 ---
 
 # 🤖 01. Hybrid LLM 互動應用 / Agent / 遊戲 NPC
@@ -33,6 +33,9 @@ Client (VR/App)
 ## 4. Explore → Expand 演進門檻 (對齊 `GLOBAL-01`)
 * **Explore 最小骨架**：1 個無 I/O 的純 Python 狀態機模組 + 1 個可抽換的模型呼叫 Adapter（用假 LLM 測試狀態轉移）。
 * **切換 Expand 紅燈**：需同時支援多連線 Session 持久化、切換本地 SLM（如 Ollama）壓低延遲、或引入串流語音 STT/TTS 管線時，再拆出 Session Store 與 Streaming Adapter。
+* **機械化 CI 守門（Mechanical Enforcement）**：
+  * **Schema 與注入黃金評測**：以離線 Golden Test 驗證 Pydantic/JSON Schema 解析及 Prompt Injection 對抗樣本不得突破確定性核心數值底線。
+  * **Token 與延遲預算斷言**：於測試斷言組裝後的 Context Token 上限與降級 Fallback 路徑（LLM 逾時／非法 JSON 不得拋出未捕獲例外）。
 
 ## 5. 開案必問 3–5 題 (Socratic Checklist for `grill-with-docs`)
 1. **規則與台詞邊界**：哪些狀態與數值（如底價、庫存、情緒門檻）必須 100% 由確定性程式控制、絕不交給 LLM？
