@@ -73,6 +73,15 @@ if exist "%USERPROFILE%\.gemini\config\templates" (
     mklink /J "%USERPROFILE%\.gemini\config\templates" "%CD%\05-Templates"
     echo [%USERPROFILE%\.gemini\config\templates] Junction created successfully.
 )
+if exist "%USERPROFILE%\.gemini\config\hooks" (
+    echo [%USERPROFILE%\.gemini\config\hooks] Junction already exists.
+) else (
+    mklink /J "%USERPROFILE%\.gemini\config\hooks" "%CD%\00-AgentOS\hooks"
+    echo [%USERPROFILE%\.gemini\config\hooks] Junction created successfully.
+)
+if exist "%USERPROFILE%\.gemini\config\hooks.json" del /f /q "%USERPROFILE%\.gemini\config\hooks.json"
+mklink /H "%USERPROFILE%\.gemini\config\hooks.json" "%CD%\00-AgentOS\hooks\antigravity_hooks.json" >nul 2>&1 || copy /Y "%CD%\00-AgentOS\hooks\antigravity_hooks.json" "%USERPROFILE%\.gemini\config\hooks.json" >nul
+echo [%USERPROFILE%\.gemini\config\hooks.json] Synced with Vault antigravity_hooks.json.
 if exist "%USERPROFILE%\.gemini\config\AGENTS.md" del /f /q "%USERPROFILE%\.gemini\config\AGENTS.md"
 mklink /H "%USERPROFILE%\.gemini\config\AGENTS.md" "%CD%\AGENTS.md" >nul 2>&1 || copy /Y "%CD%\AGENTS.md" "%USERPROFILE%\.gemini\config\AGENTS.md" >nul
 echo [%USERPROFILE%\.gemini\config\AGENTS.md] Synced with Vault AGENTS.md.

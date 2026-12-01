@@ -22,7 +22,7 @@ jobs:
         run: python -m pip install --upgrade pip pytest ruff
 
       - name: Run ruff lint
-        run: ruff check scripts/ tests/
+        run: ruff check scripts/ tests/ 00-AgentOS/hooks/handoff_reminder.py
 
       - name: Validate Git hook shell syntax
         run: bash -n 00-AgentOS/hooks/pre-commit 00-AgentOS/hooks/commit-msg
