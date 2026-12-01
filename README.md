@@ -1,75 +1,112 @@
-# 🧠 SecondBrain (AI-Native Knowledge OS)
+**English** | [繁體中文](./README.zh-TW.md)
 
-本系統採用 **單倉自包含 + 全域 AgentOS 掛載架構**：各專案程式碼與治理文件同置於獨立 Git 倉儲，無須維護繁瑣的多根工作區；Obsidian 知識庫專注於跨專案長青筆記（`02-Areas/`）並作為全域規則、14 大技能與 Git 安全 Hooks 的唯一事實來源（SSOT），透過 `~/.gemini/config/` 自動套用至本機所有獨立專案。
+# 🔇 no-yapping-agent
 
----
+[![CI](https://github.com/LeoJan0428/no-yapping-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/LeoJan0428/no-yapping-agent/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+[![Active Skills](https://img.shields.io/badge/Agent_Skills-14-blue.svg)](#active-skills-14-active-skills)
+[![Tests](https://img.shields.io/badge/Pytest-32_Passed-brightgreen.svg)](./tests/)
 
-## 🏗️ 實體目錄拓撲 (Self-Contained + Global AgentOS Layout)
+> **Not just another "be concise" prompt.**  
+> `no-yapping-agent` is a **self-testing `AGENTS.md` dotfiles, anti-IKIWISI discovery, 0-token turn-reminder hook, and Git secret-shield kit** that keeps coding agents honest across **Antigravity, Claude Code, Cursor, GitHub Copilot, and Aider** — with optional Obsidian dashboards and architecture playbooks.
 
-```text
-<WORKSPACE_ROOT>/
-├── Obsidian-SecondBrain-Template/         # 跨專案長青知識庫 + 全域 AgentOS (Skills / Hooks / AGENTS.md)
-│   ├── AGENTS.md                    # 全域憲法 (v3.0)，同步連結至 ~/.gemini/config/AGENTS.md
-│   ├── 00-AgentOS/                  # Skills / Hooks / Workflows / PROFILE / GLOSSARY
-│   ├── 02-Areas/                    # 跨專案長青知識資產（含 Software-Architecture/ 模式庫）
-│   ├── 05-Templates/                # 治理與筆記範本（含 Architecture_Playbook_Template.md）
-│   └── setup_skills_junctions.bat   # Windows 一鍵全域掛載腳本（skills / playbooks / templates / AGENTS.md）
-└── repos/                           # 各專案獨立自包含 Git 倉儲
-    └── <專案>/                      # 直接同置程式碼、AGENTS.md、CONTEXT.md、SPEC.md、TICKETS.md 與 ci.yml
-```
+![Before vs. After — no-yapping-agent](./assets/before-after.svg)
 
 ---
 
-## ⚡ 跨裝置 Agent 快速開箱建置 (Cross-Device Bootstrap)
+## 🎯 Why `no-yapping-agent`?
 
-詳細步驟教學請參閱 **[SETUP.md](./SETUP.md)**。
+Most `AGENTS.md` templates rot in a month, and simple verbosity prompts only shorten filler without stopping agents from guessing requirements, inventing strawman choices, burning tokens over 40-turn sessions, or staging `.env` files.
 
-### 步驟 1：一鍵建立技能掛載、全域規則與 Git 安全防線
-在 Windows 終端於本庫根目錄執行（自動設定全域 `core.hooksPath` 金鑰攔截、UTF-8 路徑，並將規則與 14 大技能映射至 `.agents`、`.claude`、`.cursor` 與 `%USERPROFILE%\.gemini\config\`）：
+| Common Agent Failure Mode | Mechanical / Behavioral Defense in This Repo | Source of Truth |
+| :--- | :--- | :--- |
+| **1. Sycophancy & blind guessing** | Banned filler openers, adversarial trade-off checks, mandatory `CONTEXT.md` pre-read + live web verification for technical queries | [AGENTS.md](./AGENTS.md) |
+| **2. Strawman choices in unfamiliar domains** | Auto-triggered anti-IKIWISI discovery (`1–2` questions/turn, concrete micro-examples, equal options with symmetric costs, no fake defaults on taste questions) | [grill-with-docs](./00-AgentOS/skills/grill-with-docs/SKILL.md) |
+| **3. Long-session token rot** | Deterministic `PreInvocation` hook counts real turns and surfaces `/handoff` / `/compact` reminders at turn `20, 30, 40...` with **0 model tokens** | [handoff_reminder.py](./00-AgentOS/hooks/handoff_reminder.py) |
+| **4. Rule drift across repos & AI IDEs** | One-command Windows Junctions (`setup_skills_junctions.bat`) and macOS/Linux Symlinks (`setup.sh`) sync rules, skills, playbooks, templates & hooks globally | [setup_skills_junctions.bat](./setup_skills_junctions.bat) · [setup.sh](./setup.sh) |
+| **5. Accidental secret & artifact commits** | Global `core.hooksPath` blocks `.env`, private keys, credential JSONs, `>500KB` binaries, and AI co-author trailers across every local repo | [pre-commit](./00-AgentOS/hooks/pre-commit) · [commit-msg](./00-AgentOS/hooks/commit-msg) |
+| **6. Unverified markdown & dead links** | 10 automated governance audits (line/char budgets, link/canvas integrity, skill SSOT sync, LF hooks) backed by 32 `pytest` tests & CI | [audit_vault.py](./scripts/audit_vault.py) · [ci.yml](./.github/workflows/ci.yml) |
+
+---
+
+## ⚡ 60-Second Quick Start
+
+1. **Create your own repository** via GitHub's **Use this template** button (recommended: **Private** if you store personal project notes inside).
+2. **Clone alongside your project repos** and run the OS setup script once:
+
+### Windows
 ```cmd
+git clone https://github.com/<YOUR_USERNAME>/no-yapping-agent.git
+cd no-yapping-agent
 .\setup_skills_junctions.bat
 ```
 
-### 步驟 2：安裝開發驗證與 GitHub PR/CI 工具（選配）
+### macOS / Linux
 ```bash
-pip install ruff pytest pytest-archon deptry
-winget install --id GitHub.cli -e --accept-package-agreements --accept-source-agreements
-gh auth login
+git clone https://github.com/<YOUR_USERNAME>/no-yapping-agent.git
+cd no-yapping-agent
+chmod +x setup.sh && ./setup.sh
 ```
 
-### 步驟 3：啟動開發（直接開啟單一專案資料夾）
-1. 在 IDE、桌面 App 或 `agy` CLI **直接開啟 `<WORKSPACE_ROOT>/repos/<專案>/`**，全域規範、14 大技能與 Git 金鑰防線自動生效。
-2. 專案內若包含治理四件套，Agent 依 `AGENTS.md`（$\le 50$ 行）與 `CONTEXT.md`（$\le 60$ 行）完成 30 秒 Fast Onboarding；若為公開倉儲，將 `CONTEXT.md`、`TICKETS.md` 等私人工作檔列入 `.gitignore` 即可。
+3. **Verify the test & governance suite locally**:
+```bash
+pip install ruff pytest pytest-archon deptry
+ruff check scripts/ tests/ 00-AgentOS/hooks/handoff_reminder.py
+python scripts/audit_vault.py
+pytest -q
+```
+
+4. **Open any project repo directly** (`<WORKSPACE_ROOT>/repos/<project>/`) in Claude Code, Cursor, Antigravity, Copilot, or Aider — global rules, skills, playbooks, and Git secret shields apply automatically. See [SETUP.md](./SETUP.md) for Obsidian setup.
 
 ---
 
-## 🛠️ 現役 AgentOS 全域技能清冊 (14 Active Skills)
+## 🏗️ Repository Topology
 
-所有技能原始檔集中於 `00-AgentOS/skills/`，新增或異動技能時強制同步更新本表：
+```text
+<WORKSPACE_ROOT>/
+├── no-yapping-agent/                # Global AgentOS dotfiles + Evergreen Knowledge Vault (SSOT)
+│   ├── AGENTS.md                    # Global constitution (<= 50 lines / <= 4,500 chars)
+│   ├── 00-AgentOS/                  # 14 skills, Git & Antigravity hooks, workflows, PROFILE, GLOSSARY
+│   ├── 02-Areas/                    # Evergreen notes + Software-Architecture/ playbooks
+│   ├── 05-Templates/                # Project & note templates (Core Obsidian compatible)
+│   ├── scripts/ & tests/            # 10 governance audits + 32 pytest tests
+│   ├── setup_skills_junctions.bat   # Windows Junction + HardLink bootstrapper
+│   └── setup.sh                     # macOS / Linux Symlink bootstrapper
+└── repos/                           # Independent, self-contained project repositories
+    └── <project>/                   # Code + local AGENTS.md, CONTEXT.md, SPEC.md, TICKETS.md & CI
+```
 
-| 技能名稱 (Skill Name) | 核心職責與定位 | 觸發方式 / 指令 | 必備底層依賴工具 |
+---
+
+## 🛠️ Active Skills (14 Active Skills)
+
+Canonical skills live in `00-AgentOS/skills/` and are mapped into `.agents/skills`, `.claude/skills`, `.cursor/skills`, and `~/.gemini/config/skills/`.
+
+> [!NOTE]
+> The core README, license, security policy, and setup scripts are in English, while the bundled internal `SKILL.md` files and architecture playbooks are currently written in Traditional Chinese / bilingual Markdown. Contributions providing English translations are very welcome via [CONTRIBUTING.md](./CONTRIBUTING.md).
+
+| Skill Name | Core Responsibility | Trigger / Command | Required Tools |
 | :--- | :--- | :--- | :--- |
-| **`web-research`** | **外部事實查證、業界最新標準調研與第三方規範檢索**（強制第一動作聯網） | 業界實務、API 查詢、報錯排查 | `search_web` |
-| **`inbox-digest`** | **靈感收集箱自動消化、外部文章提煉與長青知識升遷**（`_inbox/` $\to$ `02-Areas/`） | 「整理收件匣」、「消化剪藏」 | Markdown, `_inbox/` |
-| **`code-simplify`** | **專案代碼簡化、死代碼掃除與抗腐化**（拆解上帝物件，行為等價） | 「簡化專案」、「清理死代碼」 | `ruff`, `pytest-archon` |
-| **`doc-cleanup`** | **知識庫文檔抗腐化、歷史研報歸檔與 Markdown 一致性稽核** | 「整理過期文檔」、「歸檔研報」 | Markdown, Git Log |
-| **`tech-debt-audit`** | **技術債全面體檢、架構腐化審查與例外黑洞排查** | `/tech-debt-audit`、「技術債健檢」 | `ruff`, `pytest-archon` |
-| **`dep-clean`** | **依賴庫瘦身、幽靈套件排查與 requirements.txt 自動校準** | 「檢查依賴套件」、「依賴減肥」 | `deptry` |
-| **`tdd`** | **測試驅動開發核心流程**（紅燈 $\to$ 綠燈 $\to$ 重構） | `/tdd`、功能與修復開發 | `pytest` |
-| **`implement`** | **鎖定單一工單執行實作**（自動帶動 TDD 循環） | `/implement <Ticket>` | 專案測試套件 |
-| **`code-review`** | **代碼變更雙軸度審查**（標準面 + 規格面） | `/code-review`、提交前檢核 | Git Diff, Linter |
-| **`grill-with-docs`** | **先查再問與抗 IKIWISI 動態訪談**（路由架構模式卡、每輪 1–2 題微範例對齊與變體發散） | 模糊需求／陌生領域自動觸發、`/grill-with-docs` | 知識庫架構路由、`web-research` |
-| **`to-spec`** | **產出 SPEC.md（含架構模式與 ADR 取捨）並同步冷啟動專案 `AGENTS.md`** | `/to-spec` | Markdown |
-| **`to-tickets`** | **將 SPEC 拆解為 Given/When/Then 微型工單** | `/to-tickets` | Markdown |
-| **`handoff`** | **知識升遷、50/60 行雙上限校驗與 `CONTEXT.md` 交接** | `/handoff`、20+ 輪防衰退 | Git Log, `CONTEXT.md` |
-| **`ask-matt`** | **AgentOS 技能與系統架構諮詢助手** | `/ask-matt` | 知識庫參照 |
+| **`web-research`** | **External fact-checking & official spec lookup** (enforces live web verification before technical claims) | Industry practices, APIs, error triage | `search_web` |
+| **`inbox-digest`** | **Distill clipped notes & ideas from `_inbox/` into evergreen `02-Areas/` notes** | Inbox triage / digest | Markdown, `_inbox/` |
+| **`code-simplify`** | **Dead-code removal & behavior-preserving simplification** (refactor bloated modules) | Simplify code / remove dead code | `ruff`, `pytest-archon` |
+| **`doc-cleanup`** | **Context-rot defense & stale report archiving** (50/60-line window & link hygiene) | Clean stale docs / archive reports | Markdown, Git Log |
+| **`tech-debt-audit`** | **Architecture smell & silent-exception audit** | `/tech-debt-audit` | `ruff`, `pytest-archon` |
+| **`dep-clean`** | **Dependency pruning & phantom package detection** | Check/prune dependencies | `deptry` |
+| **`tdd`** | **Strict Red-Green-Refactor test-driven loop** | `/tdd`, features & bug fixes | `pytest` |
+| **`implement`** | **Single-ticket scoped implementation** (drives TDD loop) | `/implement <Ticket>` | Project test suite |
+| **`code-review`** | **Dual-axis diff review** (engineering standards + spec/playbook invariants) | `/code-review`, pre-commit review | Git Diff, Linter |
+| **`grill-with-docs`** | **Research-first, anti-IKIWISI dynamic interview** (1–2 Qs/round, concrete micro-examples, variant proposals) | Auto-triggered on vague/unfamiliar tasks, `/grill-with-docs` | Playbooks, `web-research` |
+| **`to-spec`** | **Generate `SPEC.md` (with playbook/ADR alignment) & bootstrap project `AGENTS.md`** | `/to-spec` | Markdown |
+| **`to-tickets`** | **Decompose `SPEC.md` into Given/When/Then micro-tickets** | `/to-tickets` | Markdown |
+| **`handoff`** | **Knowledge promotion, 50/60-line window trim & `CONTEXT.md` handoff** | `/handoff`, 20-turn hook prompt | Git Log, `CONTEXT.md` |
+| **`ask-matt`** | **AgentOS skill & workflow advisor** | `/ask-matt` | Vault docs |
 
 ---
 
-## 📚 系統核心文件導覽
+## 📚 Documentation & Open-Source Policies
 
-* 🤖 **AI Agent 核心規範**：[AGENTS.md](./AGENTS.md) ｜ [00-AgentOS/AGENT_GUIDE.md](./00-AgentOS/AGENT_GUIDE.md) ｜ [00-AgentOS/PROFILE.md](./00-AgentOS/PROFILE.md)
-* 🏗️ **系統架構模式庫**：[02-Areas/Software-Architecture/README.md](./02-Areas/Software-Architecture/README.md) ｜ [05-Templates/Architecture_Playbook_Template.md](./05-Templates/Architecture_Playbook_Template.md)
-* 🧭 **每日決策看板**：[DASHBOARD.md](./DASHBOARD.md) ｜ [PROJECTS_WAR_ROOM.canvas](./PROJECTS_WAR_ROOM.canvas)
-* 🛠️ **Obsidian 與環境開箱**：[SETUP.md](./SETUP.md) ｜ [UserGuide/SETUP_GUIDE.md](./UserGuide/SETUP_GUIDE.md)
-* 👤 **人類操作手冊與元件說明**：[UserGuide/USER_GUIDE.md](./UserGuide/USER_GUIDE.md) ｜ [UserGuide/SYSTEM_COMPONENTS.md](./UserGuide/SYSTEM_COMPONENTS.md)
+* **AgentOS Core**: [AGENTS.md](./AGENTS.md) · [00-AgentOS/AGENT_GUIDE.md](./00-AgentOS/AGENT_GUIDE.md) · [00-AgentOS/PROFILE.md](./00-AgentOS/PROFILE.md) · [00-AgentOS/GLOSSARY.md](./00-AgentOS/GLOSSARY.md)
+* **Architecture Playbooks**: [02-Areas/Software-Architecture/README.md](./02-Areas/Software-Architecture/README.md) · [05-Templates/Architecture_Playbook_Template.md](./05-Templates/Architecture_Playbook_Template.md)
+* **Obsidian & Setup Guides**: [SETUP.md](./SETUP.md) · [DASHBOARD.md](./DASHBOARD.md) · [PROJECTS_WAR_ROOM.canvas](./PROJECTS_WAR_ROOM.canvas) · [UserGuide/USER_GUIDE.md](./UserGuide/USER_GUIDE.md) · [UserGuide/SYSTEM_COMPONENTS.md](./UserGuide/SYSTEM_COMPONENTS.md)
+* **Policies**: [LICENSE (MIT)](./LICENSE) · [SECURITY.md](./SECURITY.md) · [CONTRIBUTING.md](./CONTRIBUTING.md) · [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)

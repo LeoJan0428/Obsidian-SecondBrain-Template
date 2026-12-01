@@ -25,7 +25,7 @@ jobs:
         run: ruff check scripts/ tests/ 00-AgentOS/hooks/handoff_reminder.py
 
       - name: Validate Git hook shell syntax
-        run: bash -n 00-AgentOS/hooks/pre-commit 00-AgentOS/hooks/commit-msg
+        run: bash -n setup.sh 00-AgentOS/hooks/pre-commit 00-AgentOS/hooks/commit-msg
 
       - name: Run vault governance audit
         run: python scripts/audit_vault.py
